@@ -1,0 +1,147 @@
+/*
+Theme Name: Featured Cases Theme
+Theme URI: https://nanatomedia.test
+Author: Fernando García
+Author URI: https://cv.estudiochento.com/
+Description: Custom theme for the Featured Cases technical exercise.
+Version: 1.0.0
+Text Domain: featured-cases-theme
+*/
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #111827;
+}
+
+.fct-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 40px 20px;
+}
+
+.fct-page-title {
+	margin: 0 0 34px;
+	font-size: 1.6rem;
+	line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #686868;
+}
+
+.fct-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 20px;
+}
+
+.fct-card {
+	position: relative;
+	overflow: hidden;
+	border-radius: 20px;
+	padding: 24px;
+	color: #ffffff;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+	transform: translateY(20px);
+	opacity: 0;
+	animation: fct-fade-up 0.6s ease forwards;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fct-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+}
+
+.fct-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.12));
+	pointer-events: none;
+}
+
+.fct-card > * {
+	position: relative;
+	z-index: 1;
+}
+
+.fct-card__title {
+	margin: 0 0 14px;
+	font-size: 1.45rem;
+	line-height: 1.2;
+	color: #ffffff;
+}
+
+.fct-card__meta {
+	margin: 0 0 12px;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, 0.96);
+}
+
+.fct-card__amount {
+	display: inline-block;
+    vertical-align: middle;
+	margin-top: 10px;
+	padding: 10px 14px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	font-weight: 700;
+	font-size: 0.85rem;
+	color: #e7e7e7;
+}
+
+.fct-card__amount span {
+    font-size: 1.6rem;
+    color: #ffffff;
+}
+
+
+.fct-card--pink {
+	background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+}
+
+
+.fct-card--purple {
+	background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+}
+
+.fct-card--green {
+	background: linear-gradient(135deg, #11998e 0%, #42e07f 100%);
+}
+
+
+.fct-card:nth-child(1) {
+	animation-delay: 0.08s;
+}
+
+.fct-card:nth-child(2) {
+	animation-delay: 0.16s;
+}
+
+.fct-card:nth-child(3) {
+	animation-delay: 0.24s;
+}
+
+.fct-card:nth-child(4) {
+	animation-delay: 0.32s;
+}
+
+.fct-card:nth-child(5) {
+	animation-delay: 0.4s;
+}
+
+@keyframes fct-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
